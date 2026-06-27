@@ -1,4 +1,4 @@
-#include <iostream>
+п»ї#include <iostream>
 #include <fstream>
 #include <cmath>
 #include <random>
@@ -131,7 +131,7 @@ int main() {
     }
     file.close();
 
-//Тестовая
+//РўРµСЃС‚РѕРІР°СЏ
     string line_test;
     int m = 0;
     while (getline(file_test, line_test)) {
@@ -150,26 +150,26 @@ int main() {
     }
     m++;
     }
-    file.close();
+    file_test.close();
 
 
 
     int layers;
-    cout << "Введите количество слоев: ";
+    cout << "Enter number of hidden layers: ";
     cin >> layers;
 
     int* size1 = new int[layers + 2];
     size1[0] = inputs;
     for (int i = 0; i < layers; ++i) {
-        cout << "Введите количество нейронов в слое " << i + 1 << ": ";
+        cout << "Enter number of neurons in layer " << i + 1 << ": ";
         cin >> size1[i + 1];
     }
     size1[layers + 1] = outputs;
-    cout << "Введите количество эпох: ";
+    cout << "Enter number of epochs: ";
     cin >> epochs;
-    cout << "Введите коэффициент обучения: ";
+    cout << "Enter learning rate: ";
     cin >> learning_rate;
-    cout << "Введите значение b: ";
+    cout << "Enter bias value b: ";
     cin >> b_val;
     double*** w = new double**[layers + 1];
     double*** wg = new double**[layers + 1];
@@ -210,10 +210,10 @@ int main() {
         ep[k] = new double[size1[k + 1]];
         delta[k] = new double[size1[k + 1]];
     }
-    ofstream error_accuracy_file("C:/Users/beleb/PycharmProjects/tvi1/error_accuracy.txt");
-    ofstream predictions_file("C:/Users/beleb/PycharmProjects/tvi1/predictions.txt");
-    ofstream predictions_file_test("C:/Users/beleb/PycharmProjects/tvi1/predictions_test.txt");
-    ofstream error_accuracy_file_test("C:/Users/beleb/PycharmProjects/tvi1/error_accuracy_test.txt");
+    ofstream error_accuracy_file("error_accuracy.txt");
+    ofstream predictions_file("predictions.txt");
+    ofstream predictions_file_test("predictions_test.txt");
+    ofstream error_accuracy_file_test("error_accuracy_test.txt");
     for (int epoch = 0; epoch <= epochs; epoch++) {
         double Q = 0;
         int correct_predictions = 0;
@@ -258,8 +258,8 @@ int main() {
 
         if (epoch == epochs){
 
-            cout<<"Ошибка на тренеровачной выборке: " << Q<<". "<< "Точность на тренеровачной выборке: "<< accuracy<< "%."<< endl;
-            cout<<"Ошибка на тестовой выборке: " << Q_test<<". "<< "Точность на тестовой выборке: "<< accuracy_test<< "%."<< endl;
+            cout << "Training error: " << Q << ". Training accuracy: " << accuracy << "%." << endl;
+            cout << "Test error: " << Q_test << ". Test accuracy: " << accuracy_test << "%." << endl;
 
         }
         error_accuracy_file << "Epoch " << epoch << ": Error = " << Q << ", Accuracy = " << accuracy << "%" << endl;
